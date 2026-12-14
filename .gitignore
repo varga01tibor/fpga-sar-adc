@@ -1,0 +1,20 @@
+# Quartus build output
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+*.qws
+*.bak
+# simulation output
+sim/out/
+.DS_Store
+# Quartus project files (the .qsf holds the course's pin list) and the logbook build
+*.qsf
+*.qpf
+logbook_sar_adc*
+~$*
+# LTspice output, if you simulate the schematics in ltspice/
+ltspice/*.raw
+ltspice/*.log
+ltspice/*.net

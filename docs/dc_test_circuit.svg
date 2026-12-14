@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1220" height="620" viewBox="0 0 1220 620" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222">
+  <defs>
+    <g id="gnd" stroke="#222" stroke-width="2" fill="none"><path d="M-10,0 H10 M-6,5 H6 M-2,10 H2"/></g>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#222"/></marker>
+  </defs>
+  <rect width="1220" height="620" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="30" y="34" font-size="18" font-weight="bold">SAR ADC – DC test circuit</text>
+  <text x="30" y="54" fill="#555">Track-and-hold switch S1 is not fitted yet: bridge it with a wire link. Everything runs from the shield's 3.3 V.</text>
+
+  <!-- ===== wires ===== -->
+  <g stroke="#222" stroke-width="2" fill="none">
+    <!-- pot -->
+    <path d="M80,76 V105 M80,225 V250"/>
+    <line x1="125" y1="165" x2="100" y2="165"/>
+    <!-- VIN -> R1 -> U1A + -->
+    <path d="M125,165 H150 M200,165 H250"/>
+    <!-- U1A output, feedback to - input, on to R2 -->
+    <path d="M335,190 H355 V270 H230 V215 H250"/>
+    <path d="M355,190 H390 M440,190 H486"/>
+    <!-- after S1: hold node -> U1B + -->
+    <path d="M544,190 H715"/>
+    <!-- C1 -->
+    <path d="M610,190 V236 M610,248 V280"/>
+    <path d="M595,236 H625 M595,248 H625" stroke-width="2.5"/>
+    <!-- DAC VOUT -> U1B - -->
+    <path d="M685,380 V240 H715"/>
+    <!-- U1B output -> R3 -> FPGA -->
+    <path d="M800,215 H835 M885,215 H980"/>
+    <!-- DAC SPI to FPGA -->
+    <path d="M800,440 H980 M800,470 H980 M800,500 H980"/>
+    <!-- DAC supply / ground pins -->
+    <path d="M600,440 H565 M600,470 H565 M640,520 V545 M700,520 V545"/>
+  </g>
+  <use xlink:href="#gnd" x="80" y="250"/>
+  <use xlink:href="#gnd" x="610" y="280"/>
+  <use xlink:href="#gnd" x="640" y="545"/>
+  <use xlink:href="#gnd" x="700" y="545"/>
+
+  <!-- junction dots -->
+  <g fill="#222">
+    <circle cx="125" cy="165" r="3.5"/>
+    <circle cx="355" cy="190" r="3.5"/>
+    <circle cx="610" cy="190" r="3.5"/>
+  </g>
+
+  <!-- ===== components ===== -->
+  <g stroke="#222" stroke-width="2" fill="#ffffff">
+    <rect x="70" y="105" width="20" height="120"/>           <!-- RV1 -->
+    <rect x="150" y="157" width="50" height="16"/>           <!-- R1 -->
+    <polygon points="250,140 250,240 335,190"/>              <!-- U1A -->
+    <rect x="390" y="182" width="50" height="16"/>           <!-- R2 -->
+    <circle cx="490" cy="190" r="4"/>                        <!-- S1 contacts -->
+    <circle cx="540" cy="190" r="4"/>
+    <polygon points="715,165 715,265 800,215"/>              <!-- U1B -->
+    <rect x="835" y="207" width="50" height="16"/>           <!-- R3 -->
+  </g>
+  <line x1="493" y1="187" x2="532" y2="169" stroke="#222" stroke-width="2"/>  <!-- S1 blade (open) -->
+  <polygon points="91,165 103,159 103,171" fill="#222"/>     <!-- RV1 wiper arrowhead -->
+
+  <!-- not fitted yet: S1 control and the wire link -->
+  <g stroke="#d9822b" stroke-width="2.5" fill="none" stroke-dasharray="7,5">
+    <path d="M490,195 Q515,220 540,195"/>
+    <path d="M515,168 V110 H980"/>
+  </g>
+
+  <!-- DAC and FPGA boxes -->
+  <rect x="600" y="380" width="200" height="140" rx="4" fill="#f4f6f8" stroke="#555" stroke-width="2"/>
+  <rect x="980" y="60" width="210" height="500" rx="6" fill="#f4f6f8" stroke="#333" stroke-width="2"/>
+
+  <!-- ===== labels ===== -->
+  <!-- pot -->
+  <text x="80" y="70" text-anchor="middle">3V3</text>
+  <text x="98" y="118" font-weight="bold">RV1</text>
+  <text x="98" y="133" font-size="12">10 kΩ pot</text>
+  <text x="110" y="186" font-weight="bold">VIN</text>
+  <!-- R1 -->
+  <text x="175" y="147" text-anchor="middle">R1 1 kΩ</text>
+  <!-- U1A -->
+  <text x="292" y="130" text-anchor="middle" font-weight="bold">U1A  ½ MCP6002</text>
+  <text x="256" y="170" font-size="16">+</text>
+  <text x="256" y="220" font-size="16">−</text>
+  <text x="244" y="160" text-anchor="end" font-size="11" fill="#555">3</text>
+  <text x="244" y="210" text-anchor="end" font-size="11" fill="#555">2</text>
+  <text x="339" y="183" font-size="11" fill="#555">1</text>
+  <text x="292" y="292" text-anchor="middle" font-size="12" fill="#555">T&amp;H input buffer (follower)</text>
+  <!-- R2 -->
+  <text x="415" y="174" text-anchor="middle">R2 220 Ω</text>
+  <!-- S1 -->
+  <text x="465" y="238" text-anchor="middle" font-size="12">S1 = 74HC4066 (later)</text>
+  <text x="465" y="254" text-anchor="middle" font-size="12" fill="#d9822b" font-weight="bold">DC test: wire link</text>
+  <text x="748" y="102" text-anchor="middle" font-size="12" fill="#d9822b">TH_CTRL: 1 = track, 0 = hold (not connected for the DC test)</text>
+  <!-- hold node + C1 -->
+  <text x="610" y="180" text-anchor="middle" font-size="12" font-weight="bold">V_HOLD</text>
+  <text x="632" y="240">C1</text>
+  <text x="632" y="255">3.3 nF</text>
+  <!-- U1B -->
+  <text x="757" y="155" text-anchor="middle" font-weight="bold">U1B  ½ MCP6002</text>
+  <text x="721" y="195" font-size="16">+</text>
+  <text x="721" y="245" font-size="16">−</text>
+  <text x="709" y="184" text-anchor="end" font-size="11" fill="#555">5</text>
+  <text x="709" y="234" text-anchor="end" font-size="11" fill="#555">6</text>
+  <text x="804" y="208" font-size="11" fill="#555">7</text>
+  <text x="770" y="290" text-anchor="middle" font-size="12" fill="#555">comparator (open loop)</text>
+  <text x="691" y="330" font-size="12" font-weight="bold">V_DAC</text>
+  <!-- R3 -->
+  <text x="860" y="199" text-anchor="middle">R3 1 kΩ</text>
+
+  <!-- MCP4921 -->
+  <text x="700" y="446" text-anchor="middle" font-weight="bold">U2  MCP4921</text>
+  <text x="700" y="462" text-anchor="middle" font-size="12">12-bit SPI DAC</text>
+  <text x="700" y="478" text-anchor="middle" font-size="11" fill="#555">on the shield</text>
+  <text x="691" y="398" font-size="12">8 VOUT</text>
+  <text x="792" y="444" text-anchor="end" font-size="12">2 CS</text>
+  <text x="792" y="474" text-anchor="end" font-size="12">3 SCK</text>
+  <text x="792" y="504" text-anchor="end" font-size="12">4 SDI</text>
+  <text x="606" y="444" font-size="12">1 VDD</text>
+  <text x="606" y="474" font-size="12">6 VREF</text>
+  <text x="644" y="512" font-size="12">5 LDAC</text>
+  <text x="706" y="512" font-size="12">7 VSS</text>
+  <text x="560" y="444" text-anchor="end">3V3</text>
+  <text x="560" y="474" text-anchor="end">3V3</text>
+
+  <!-- FPGA -->
+  <text x="1085" y="86" text-anchor="middle" font-size="14" font-weight="bold">DE10-Lite FPGA</text>
+  <text x="992" y="114" font-size="12" font-weight="bold">TH_CTRL (output)</text>
+  <text x="992" y="129" font-size="11" fill="#555">Arduino D2 · PIN_AB7 · new</text>
+  <text x="992" y="219" font-size="12" font-weight="bold">COMP_IN (input)</text>
+  <text x="992" y="234" font-size="11" fill="#555">Arduino D3 · PIN_AB8 · new</text>
+  <text x="992" y="248" font-size="11" fill="#555">3.3 V Schmitt-trigger input</text>
+  <text x="992" y="444" font-size="12" font-weight="bold">DAC_CS</text>
+  <text x="1068" y="444" font-size="11" fill="#555">D11 · PIN_AA19</text>
+  <text x="992" y="474" font-size="12" font-weight="bold">DAC_SCK</text>
+  <text x="1068" y="474" font-size="11" fill="#555">D12 · PIN_Y19</text>
+  <text x="992" y="504" font-size="12" font-weight="bold">DAC_SDI</text>
+  <text x="1068" y="504" font-size="11" fill="#555">D13 · PIN_AB20</text>
+  <text x="992" y="540" font-size="11" fill="#555">DAC pins: same as Labs 5–6</text>
+  <g fill="#333">
+    <circle cx="980" cy="110" r="3"/><circle cx="980" cy="215" r="3"/>
+    <circle cx="980" cy="440" r="3"/><circle cx="980" cy="470" r="3"/><circle cx="980" cy="500" r="3"/>
+  </g>
+
+  <!-- build notes -->
+  <text x="30" y="345" font-size="14" font-weight="bold">Build notes</text>
+  <g font-size="12.5">
+    <text x="30" y="367">• U1 = MCP6002 on 3.3 V: pin 8 → 3V3, pin 4 → GND, 100 nF from pin 8 to GND.</text>
+    <text x="30" y="387">• All 3V3 and GND from the shield (the same rail as the DAC).</text>
+    <text x="30" y="407">• COMP_IN = 1 when V_HOLD &gt; V_DAC: the FPGA keeps that bit.</text>
+    <text x="30" y="427">• Keep the V_HOLD wire short and away from the U1B output.</text>
+    <text x="30" y="447">• Later: S1 = one switch of a 74HC4066 (VCC 3V3), control = TH_CTRL.</text>
+    <text x="30" y="467" fill="#d9822b">• Orange dashed = not fitted for the DC test.</text>
+  </g>
+</svg>
